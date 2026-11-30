@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sign In · FC Computer Collegiate</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#1F2430',
+          navy: { DEFAULT: '#16233F', 800: '#1E2E52', 700: '#26396A' },
+          gold: { DEFAULT: '#C7A24C', 100: '#F1E6C8' },
+          paper: '#F6F3EC',
+          stone: '#8A8578',
+        },
+        fontFamily: {
+          display: ['Fraunces', 'serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['IBM Plex Mono', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { background-color: #F6F3EC; background-image: radial-gradient(#e7e2d3 1px, transparent 1px); background-size: 22px 22px; }
+</style>
+</head>
+<body class="font-body text-ink min-h-screen flex items-center justify-center px-4">
+
+  <div class="w-full max-w-md">
+    <!-- Crest / brand mark -->
+    <div class="flex flex-col items-center mb-8">
+      <div class="w-16 h-16 rounded-full bg-navy border-2 border-gold flex items-center justify-center shadow-sm">
+        <span class="font-display font-semibold text-gold text-xl">FCC</span>
+      </div>
+      <h1 class="font-display font-semibold text-2xl mt-4 tracking-tight">FC Computer Collegiate</h1>
+      <p class="text-stone text-sm mt-1 tracking-wide uppercase" style="letter-spacing: 0.12em;">Faculty Availability Register</p>
+    </div>
+
+    <!-- Login card -->
+    <div class="bg-white border border-stone/20 rounded-sm shadow-[0_1px_0_0_#C7A24C] p-8">
+      <h2 class="font-display text-lg font-medium mb-6">Sign in to your account</h2>
+
+      <form id="loginForm" class="space-y-5">
+        <div>
+          <label for="email" class="block text-xs font-semibold uppercase tracking-wide text-stone mb-1.5">Email address</label>
+          <input type="email" id="email" required autocomplete="username"
+            class="w-full border border-stone/30 rounded-sm px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/40 focus:border-navy"
+            placeholder="name@fccomputercollegiate.edu" />
+        </div>
+        <div>
+          <label for="password" class="block text-xs font-semibold uppercase tracking-wide text-stone mb-1.5">Password</label>
+          <input type="password" id="password" required autocomplete="current-password"
+            class="w-full border border-stone/30 rounded-sm px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/40 focus:border-navy"
+            placeholder="••••••••" />
+        </div>
+
+        <div id="errorBox" class="hidden text-sm text-red-700 bg-red-50 border border-red-200 rounded-sm px-3 py-2"></div>
+
+        <button type="submit" id="submitBtn"
+          class="w-full bg-navy hover:bg-navy-800 text-white font-medium text-sm py-2.5 rounded-sm transition-colors flex items-center justify-center gap-2">
+          <span id="btnText">Sign in</span>
+        </button>
+      </form>
+    </div>
+
+    <p class="text-center text-xs text-stone mt-6">Access is role-based — Teachers and Admins see different views automatically.</p>
+  </div>
+
+<script src="js/api.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
